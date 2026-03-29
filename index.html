@@ -1,0 +1,973 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chinese Restaurant Mahipalpur | Best Chinese Food in Delhi | 4.9★ Rated</title>
+    <meta name="description" content="Experience authentic Chinese cuisine at Delhi's favorite rooftop restaurant in Mahipalpur. 4.9★ rated with 84+ reviews. Dine-in, delivery &amp; drive-through available. Open until 2 AM. Book now!">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #C41E3A;
+            --gold: #D4AF37;
+            --dark-navy: #1a1a2e;
+            --charcoal: #16213e;
+            --light-gold: #F4E4C1;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-sticky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-scrolled {
+            background: rgba(26, 26, 46, 0.98);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-red), #A01729);
+            color: var(--white);
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(196, 30, 58, 0.4);
+            background: linear-gradient(135deg, #A01729, var(--primary-red));
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 12px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark-navy);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a1a2e" width="1200" height="800"/><circle cx="200" cy="150" r="100" fill="%23C41E3A" opacity="0.1"/><circle cx="900" cy="600" r="150" fill="%23D4AF37" opacity="0.1"/><circle cx="1000" cy="200" r="80" fill="%23C41E3A" opacity="0.15"/></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px 60px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(196, 30, 58, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .star-rating {
+            color: var(--gold);
+            font-size: 24px;
+            margin: 0 4px;
+        }
+
+        .trust-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 12px 24px;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .section-padding {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--dark-navy);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-red), #A01729);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--white);
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-red), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            color: var(--white);
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--gold);
+            height: 100%;
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold), #B8941F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 36px;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .hero-section h1 {
+                font-size: 36px;
+            }
+
+            .section-padding {
+                padding: 60px 20px;
+            }
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(196, 30, 58, 0.3);
+            z-index: 998;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .kuse-branding {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            transition: color 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kuse-branding:hover {
+            color: var(--gold);
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: transform 0.3s ease;
+        }
+
+        .kuse-branding:hover svg {
+            transform: scale(1.1);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <header class="header-sticky" id="header">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="font-size: 28px;">🥢</div>
+                <div>
+                    <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--white); line-height: 1;">The Chinese Restaurant</div>
+                    <div style="font-size: 12px; color: var(--gold); margin-top: 2px;">थे चाइनीस रेस्टोरेंट</div>
+                </div>
+            </div>
+
+            <nav class="desktop-nav" style="display: flex; align-items: center; gap: 8px;">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#reviews" class="nav-link">Reviews</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="tel:09582674502" style="color: var(--gold); text-decoration: none; margin-left: 16px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 18px;">📞</span> 095826 74502
+                </a>
+                <a href="https://www.google.com/viewer/chooseprovider?mid=/g/11v6swk0pj&amp;g2lbs=AIBNGdWE0z6btdxBQm8IB_v74s-LgF5RSlYXvpV5JgSZZ_fzmWltgcz4kx5vvWCeiU53UPBRDsR7g_90bq5o01W8TAt-dmdzIg%3D%3D&amp;hl=en-IN&amp;gl=in&amp;fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&amp;utm_source=tactile&amp;gei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;ei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;fo_s=OA&amp;opi=79508299&amp;orderType=1&amp;ebb=1&amp;cs=0&amp;foub=mcpp" target="_blank" class="btn-primary" style="margin-left: 12px; padding: 10px 24px; font-size: 14px;">Order Online</a>
+            </nav>
+
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home" class="nav-link" style="display: block; padding: 12px 0;">Home</a>
+            <a href="#about" class="nav-link" style="display: block; padding: 12px 0;">About</a>
+            <a href="#menu" class="nav-link" style="display: block; padding: 12px 0;">Menu</a>
+            <a href="#reviews" class="nav-link" style="display: block; padding: 12px 0;">Reviews</a>
+            <a href="#contact" class="nav-link" style="display: block; padding: 12px 0;">Contact</a>
+            <a href="tel:09582674502" style="color: var(--gold); text-decoration: none; display: block; padding: 12px 0; font-weight: 600;">📞 095826 74502</a>
+            <a href="https://www.google.com/viewer/chooseprovider?mid=/g/11v6swk0pj&amp;g2lbs=AIBNGdWE0z6btdxBQm8IB_v74s-LgF5RSlYXvpV5JgSZZ_fzmWltgcz4kx5vvWCeiU53UPBRDsR7g_90bq5o01W8TAt-dmdzIg%3D%3D&amp;hl=en-IN&amp;gl=in&amp;fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&amp;utm_source=tactile&amp;gei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;ei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;fo_s=OA&amp;opi=79508299&amp;orderType=1&amp;ebb=1&amp;cs=0&amp;foub=mcpp" target="_blank" class="btn-primary" style="margin-top: 16px; text-align: center; display: block;">Order Online</a>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <div class="animate-fade-in stagger-1">
+                <h1 style="font-size: 56px; margin-bottom: 24px; color: var(--white);">Experience Authentic Chinese Cuisine Under the Stars</h1>
+            </div>
+            <div class="animate-fade-in stagger-2">
+                <p style="font-size: 22px; margin-bottom: 32px; color: var(--light-gold);">Delhi's Favorite Rooftop Chinese Restaurant • <span class="star-rating">★★★★★</span> 4.9 Rating • Open Until 2 AM</p>
+            </div>
+            <div class="animate-fade-in stagger-3" style="margin-bottom: 48px;">
+                <a href="https://www.google.com/viewer/chooseprovider?mid=/g/11v6swk0pj&amp;g2lbs=AIBNGdWE0z6btdxBQm8IB_v74s-LgF5RSlYXvpV5JgSZZ_fzmWltgcz4kx5vvWCeiU53UPBRDsR7g_90bq5o01W8TAt-dmdzIg%3D%3D&amp;hl=en-IN&amp;gl=in&amp;fo_m=MfohQo559jFvMUOzJVpjPL1YMfZ3bInYwBDuMfaXTPp5KXh-&amp;utm_source=tactile&amp;gei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;ei=zy3JaYeWJfaHnesP4ZHk8AQ&amp;fo_s=OA&amp;opi=79508299&amp;orderType=1&amp;ebb=1&amp;cs=0&amp;foub=mcpp" target="_blank" class="btn-primary" style="margin: 8px;">Order Online</a>
+                <a href="tel:09582674502" class="btn-secondary" style="margin: 8px;">Call Now: 095826 74502</a>
+            </div>
+            <div class="animate-fade-in stagger-4" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px;">
+                <div class="trust-badge">
+                    <div style="font-size: 28px; font-weight: 700; color: var(--gold);">4.9★</div>
+                    <div style="font-size: 14px; margin-top: 4px;">84+ Reviews</div>
+                </div>
+                <div class="trust-badge">
+                    <div style="font-size: 28px; font-weight: 700; color: var(--gold);">₹200-400</div>
+                    <div style="font-size: 14px; margin-top: 4px;">Per Person</div>
+                </div>
+                <div class="trust-badge">
+                    <div style="font-size: 28px; font-weight: 700; color: var(--gold);">Open Late</div>
+                    <div style="font-size: 14px; margin-top: 4px;">Until 2 AM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background: var(--light-gray);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Where Quality Meets Affordability</h2>
+            <p class="section-subtitle">Mahipalpur's premier rooftop Chinese restaurant, combining authentic flavors with an unforgettable ambience</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 60px;">
+                <div class="card">
+                    <div style="font-size: 48px; text-align: center; margin-bottom: 20px;">🌟</div>
+                    <h3 style="font-size: 24px; margin-bottom: 12px; text-align: center; color: var(--primary-red);">Our Story</h3>
+                    <p style="color: #666; text-align: center;">For years, we've been serving the Mahipalpur community with authentic Chinese cuisine that brings people together. Our open-air terrace creates the perfect setting for romantic dinners, family celebrations, and memorable gatherings with friends.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 48px; text-align: center; margin-bottom: 20px;">👨‍🍳</div>
+                    <h3 style="font-size: 24px; margin-bottom: 12px; text-align: center; color: var(--primary-red);">Expert Chefs</h3>
+                    <p style="color: #666; text-align: center;">Our trained chefs bring years of experience in authentic Chinese cooking, using only the freshest ingredients to create dishes that delight your taste buds and keep you coming back for more.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 48px; text-align: center; margin-bottom: 20px;">💎</div>
+                    <h3 style="font-size: 24px; margin-bottom: 12px; text-align: center; color: var(--primary-red);">Our Commitment</h3>
+                    <p style="color: #666; text-align: center;">We're committed to providing quality food, fast service, and creating memorable dining experiences. From our cooperative staff to our carefully curated ambience, every detail is designed with you in mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Multiple ways to enjoy our delicious Chinese cuisine</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; margin-top: 60px;">
+                <div class="card" style="text-align: center;">
+                    <div class="service-icon">🍽️</div>
+                    <h3 style="font-size: 22px; margin-bottom: 12px; color: var(--dark-navy);">Dine-In Experience</h3>
+                    <p style="color: #666;">Enjoy our rooftop seating with great music and unforgettable ambience. Perfect for dates, celebrations, and quality time under the sky.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="service-icon">📱</div>
+                    <h3 style="font-size: 22px; margin-bottom: 12px; color: var(--dark-navy);">Online Ordering</h3>
+                    <p style="color: #666;">Order conveniently through Swiggy and enjoy our authentic Chinese dishes in the comfort of your home.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="service-icon">🚗</div>
+                    <h3 style="font-size: 22px; margin-bottom: 12px; color: var(--dark-navy);">Drive-Through</h3>
+                    <p style="color: #666;">Quick pickup service for when you're on the go. Get your favorite dishes without leaving your car.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="service-icon">🛡️</div>
+                    <h3 style="font-size: 22px; margin-bottom: 12px; color: var(--dark-navy);">No-Contact Delivery</h3>
+                    <p style="color: #666;">Safe and convenient delivery service ensuring your food arrives fresh and delicious at your doorstep.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="section-padding" style="background: linear-gradient(135deg, var(--dark-navy), var(--charcoal)); color: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title" style="color: var(--white);">Our Most Loved Dishes</h2>
+            <p class="section-subtitle" style="color: var(--light-gold);">Experience the authentic flavors that keep our guests coming back</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 60px;">
+                <div class="menu-item">
+                    <div class="menu-item-image">🌽</div>
+                    <div style="padding: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 8px; color: var(--dark-navy);">Crispy Corn Salt N Pepper</h3>
+                        <p style="color: #666; margin-bottom: 12px;">Perfectly crispy corn tossed with aromatic spices and peppers. A customer favorite!</p>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--primary-red);">Must Try</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image">🍗</div>
+                    <div style="padding: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 8px; color: var(--dark-navy);">Chilli Chicken</h3>
+                        <p style="color: #666; margin-bottom: 12px;">Tender chicken pieces in a spicy, tangy sauce. An absolute classic that never disappoints.</p>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--primary-red);">Bestseller</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image">🍜</div>
+                    <div style="padding: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 8px; color: var(--dark-navy);">Hakka Noodles</h3>
+                        <p style="color: #666; margin-bottom: 12px;">Perfectly cooked noodles stir-fried with fresh vegetables and authentic Chinese seasonings.</p>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--primary-red);">Popular Choice</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-image">🥜</div>
+                    <div style="padding: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 8px; color: var(--dark-navy);">Peanuts</h3>
+                        <p style="color: #666; margin-bottom: 12px;">Crunchy roasted peanuts seasoned to perfection. The perfect starter for your meal.</p>
+                        <div style="font-size: 18px; font-weight: 700; color: var(--primary-red);">Starter</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px;">
+                <p style="font-size: 20px; margin-bottom: 24px; color: var(--light-gold);">Price Range: ₹200-400 per person</p>
+                <a href="https://www.zomato.com/ncr/the-chinese-restaurant-5-mahipalpur-new-delhi/order" target="_blank" class="btn-primary" style="font-size: 18px; padding: 16px 40px;">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--light-gray);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">What makes The Chinese Restaurant the perfect dining destination</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div class="feature-box">
+                    <div class="feature-icon">⭐</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">4.9 Star Rating</h3>
+                    <p style="color: #666;">84+ Google Reviews from satisfied customers</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💰</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">Affordable Luxury</h3>
+                    <p style="color: #666;">₹200-400 range for premium quality</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🌃</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">Open Terrace</h3>
+                    <p style="color: #666;">Beautiful rooftop ambience under the stars</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">Fast Service</h3>
+                    <p style="color: #666;">Quick and friendly service every time</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🌙</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">Open Late</h3>
+                    <p style="color: #666;">Serving until 2 AM daily</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎉</div>
+                    <h3 style="font-size: 20px; margin-bottom: 8px; color: var(--dark-navy);">All Occasions</h3>
+                    <p style="color: #666;">Perfect for couples, families, and friends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section-padding" style="background: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">What Our Guests Say</h2>
+            <p class="section-subtitle">Real reviews from real customers who love our food and ambience</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; margin-top: 60px;">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"A very good place to go with friends family and couples. All the staffs were very cooperative and good. The boy named Shivam 🫡 5 on 5 for him. Wonderful open terrace cafe. Must visit. 10/10. Raise high 🫡"</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- K Pandit</div>
+                    <div style="font-size: 14px; color: #999;">Local Guide • 8 reviews</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"This place has an awesome vibe with the food tasting ultra delicious can definitely try anything and their own suggestion is the best must visit place here definitely try"</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- Satvik Agarwal</div>
+                    <div style="font-size: 14px; color: #999;">5 reviews</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"This place is awesome, if you want to go for a luxurious date in affordable budget, must visit this restaurant"</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- Sandeep Sharma</div>
+                    <div style="font-size: 14px; color: #999;">11 reviews</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"Quality food in best price.... service was also fast"</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- Verified Customer</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"Very nice atmosphere and music also as well as food"</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- Verified Customer</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">"Nice ambience..best place to spend quality time under the sky."</p>
+                    <div style="font-weight: 600; color: var(--primary-red);">- Verified Customer</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="https://www.google.com/search?q=The+Chinese+Restaurant+Mahipalpur" target="_blank" class="btn-secondary" style="color: var(--dark-navy); border-color: var(--primary-red);">Read All 84+ Reviews on Google</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: var(--light-gray);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Visit Us in Mahipalpur</h2>
+            <p class="section-subtitle">Conveniently located near the airport area, serving South Delhi and beyond</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div class="card">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 32px;">📍</span> Our Location
+                    </h3>
+                    <p style="color: #333; font-size: 16px; line-height: 1.8; margin-bottom: 12px;">
+                        <strong>The Chinese Restaurant</strong><br>
+                        First Floor, Plot No L97<br>
+                        Gali Number 7, Labour Chowk<br>
+                        Rangpuri Pahari, Mahipalpur<br>
+                        Delhi, New Delhi, Delhi 110037
+                    </p>
+                    <p style="color: #666; font-size: 14px; margin-top: 16px;">
+                        Location Code: G4PM+6M Mahipalpur
+                    </p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Chinese+Restaurant+Mahipalpur+Delhi" target="_blank" class="btn-primary" style="margin-top: 20px; display: inline-block;">Get Directions</a>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 32px;">🕐</span> Opening Hours
+                    </h3>
+                    <div style="color: #333; font-size: 16px; line-height: 2;">
+                        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <span>Monday - Sunday</span>
+                            <span style="font-weight: 600;">Open Daily</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                            <span>Closing Time</span>
+                            <span style="font-weight: 600; color: var(--gold);">2:00 AM</span>
+                        </div>
+                        <div style="margin-top: 20px; padding: 16px; background: rgba(196, 30, 58, 0.05); border-radius: 8px; text-align: center;">
+                            <div style="font-size: 18px; font-weight: 600; color: var(--primary-red);">Open Late Night!</div>
+                            <div style="font-size: 14px; color: #666; margin-top: 4px;">Perfect for late dinner cravings</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                        <span style="font-size: 32px;">🚗</span> Service Areas
+                    </h3>
+                    <div style="color: #333; font-size: 16px; line-height: 1.8;">
+                        <p style="margin-bottom: 12px;">We proudly serve:</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--gold);">✓</span> Mahipalpur
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--gold);">✓</span> Airport Area
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--gold);">✓</span> South Delhi
+                            </li>
+                            <li style="padding: 8px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--gold);">✓</span> Rangpuri
+                            </li>
+                            <li style="padding: 8px 0; display: flex; align-items: center; gap: 8px;">
+                                <span style="color: var(--gold);">✓</span> Surrounding Areas
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding: 40px; background: var(--white); border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);">
+                <div style="width: 100%; height: 400px; background: linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(212, 175, 55, 0.1)); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px;">
+                    <div style="font-size: 64px;">🗺️</div>
+                    <div style="font-size: 20px; color: var(--dark-navy); font-weight: 600;">Interactive Map</div>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Chinese+Restaurant+Mahipalpur+Delhi" target="_blank" class="btn-primary">Open in Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="background: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Have questions or want to make a reservation? We're here to help!</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px;">
+                <div>
+                    <div class="contact-form">
+                        <h3 style="font-size: 24px; margin-bottom: 24px; color: var(--dark-navy);">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <input type="text" class="form-input" placeholder="Your Name" required="">
+                            <input type="tel" class="form-input" placeholder="Phone Number" required="">
+                            <input type="email" class="form-input" placeholder="Email Address" required="">
+                            <input type="datetime-local" class="form-input" placeholder="Preferred Date &amp; Time">
+                            <textarea class="form-input" rows="4" placeholder="Your Message" required=""></textarea>
+                            <button type="submit" class="btn-primary" style="width: 100%; padding: 16px; font-size: 16px; cursor: pointer; border: none;">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card" style="margin-bottom: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 28px;">📞</span> Call Us
+                        </h3>
+                        <a href="tel:09582674502" style="font-size: 24px; font-weight: 700; color: var(--dark-navy); text-decoration: none; display: block; margin-bottom: 8px;">095826 74502</a>
+                        <p style="color: #666;">Available during business hours</p>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 24px;">
+                        <h3 style="font-size: 22px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 28px;">🍜</span> Order Online
+                        </h3>
+                        <a href="https://www.swiggy.com" target="_blank" class="btn-primary" style="width: 100%; text-align: center; display: block;">Order on Swiggy</a>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="font-size: 22px; margin-bottom: 20px; color: var(--primary-red); display: flex; align-items: center; gap: 12px;">
+                            <span style="font-size: 28px;">🌐</span> Connect With Us
+                        </h3>
+                        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                            <a href="https://www.google.com/search?q=The+Chinese+Restaurant+Mahipalpur" target="_blank" style="flex: 1; min-width: 120px; padding: 12px; background: var(--light-gray); border-radius: 8px; text-align: center; text-decoration: none; color: var(--dark-navy); font-weight: 600; transition: all 0.3s ease;">Google</a>
+                            <a href="https://www.swiggy.com" target="_blank" style="flex: 1; min-width: 120px; padding: 12px; background: var(--light-gray); border-radius: 8px; text-align: center; text-decoration: none; color: var(--dark-navy); font-weight: 600; transition: all 0.3s ease;">Swiggy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <div style="font-size: 32px;">🥢</div>
+                        <div>
+                            <div style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700;">The Chinese Restaurant</div>
+                            <div style="font-size: 14px; color: var(--gold);">थे चाइनीस रेस्टोरेंट</div>
+                        </div>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.8;">Delhi's favorite rooftop Chinese restaurant, serving authentic cuisine with unforgettable ambience since years.</p>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 16px; color: var(--gold);">Quick Links</h4>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About Us</a>
+                    <a href="#menu" class="footer-link">Menu</a>
+                    <a href="#reviews" class="footer-link">Reviews</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 16px; color: var(--gold);">Contact Info</h4>
+                    <a href="tel:09582674502" class="footer-link" style="font-weight: 600;">📞 095826 74502</a>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 8px;">📍 First Floor, Plot No L97<br>Gali Number 7, Labour Chowk<br>Mahipalpur, Delhi 110037</p>
+                </div>
+
+                <div>
+                    <h4 style="font-size: 18px; margin-bottom: 16px; color: var(--gold);">Opening Hours</h4>
+                    <p style="color: rgba(255, 255, 255, 0.7); line-height: 1.8;">
+                        <strong>Monday - Sunday</strong><br>
+                        Open Daily<br>
+                        <span style="color: var(--gold); font-weight: 600;">Closes at 2:00 AM</span>
+                    </p>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 30px; text-align: center;">
+                <p style="color: rgba(255, 255, 255, 0.6); font-size: 14px;">© 2024 The Chinese Restaurant. All rights reserved.</p>
+            </div>
+
+            <a href="https://kuse.ai" target="_blank" class="kuse-branding">
+                <span>made with</span>
+                <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"></path><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"></path></svg>
+            </a>
+        </div>
+    </footer>
+
+    <div class="scroll-to-top" id="scrollToTop">↑</div>
+
+    <script>
+        const hamburger = document.getElementById(`hamburger`);
+        const mobileMenu = document.getElementById(`mobileMenu`);
+        const header = document.getElementById(`header`);
+        const scrollToTop = document.getElementById(`scrollToTop`);
+        const contactForm = document.getElementById(`contactForm`);
+
+        hamburger.addEventListener(`click`, () => {
+            mobileMenu.classList.toggle(`active`);
+        });
+
+        document.querySelectorAll(`a[href^="#"]`).forEach(anchor => {
+            anchor.addEventListener(`click`, function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute(`href`));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: `smooth`,
+                        block: `start`
+                    });
+                    mobileMenu.classList.remove(`active`);
+                }
+            });
+        });
+
+        window.addEventListener(`scroll`, () => {
+            if (window.scrollY > 100) {
+                header.classList.add(`header-scrolled`);
+                scrollToTop.classList.add(`visible`);
+            } else {
+                header.classList.remove(`header-scrolled`);
+                scrollToTop.classList.remove(`visible`);
+            }
+        });
+
+        scrollToTop.addEventListener(`click`, () => {
+            window.scrollTo({
+                top: 0,
+                behavior: `smooth`
+            });
+        });
+
+        contactForm.addEventListener(`submit`, (e) => {
+            e.preventDefault();
+            alert(`Thank you for your message! We'll get back to you soon.`);
+            contactForm.reset();
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: `0px 0px -50px 0px`
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = `1`;
+                    entry.target.style.transform = `translateY(0)`;
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll(`.card, .menu-item, .review-card`).forEach(el => {
+            el.style.opacity = `0`;
+            el.style.transform = `translateY(30px)`;
+            el.style.transition = `opacity 0.6s ease, transform 0.6s ease`;
+            observer.observe(el);
+        });
+    </script>
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+
+</body></html>
